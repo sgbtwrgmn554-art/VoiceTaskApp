@@ -4,6 +4,7 @@ export type TaskCategory = string;
 export type RecurrenceType = 'none' | 'daily' | 'weekly' | 'monthly' | 'every3months' | 'halfyear' | 'yearly';
 export type AppTab = 'home' | 'chat' | 'calendar' | 'goals' | 'profile' | 'habits';
 export type ThemeColor = 'orange' | 'green' | 'purple' | 'blue' | 'pink' | 'teal' | 'red' | 'yellow';
+export type ThemeMode = 'dark' | 'light';
 
 export interface Reminder {
   date: string;
@@ -130,6 +131,8 @@ export interface AppSettings {
   appearanceLevel: AppearanceLevel;
   // Appearance
   theme: ThemeColor;
+  themeMode: ThemeMode;
+  userName: string;
   // Morning check-in
   morningCheckInEnabled: boolean;
   morningCheckInTime: string;
