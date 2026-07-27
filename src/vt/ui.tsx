@@ -8,7 +8,7 @@ export function Screen({ label, children, pad = '64px 20px 120px' }: {
     <div
       data-screen-label={label}
       className="no-scrollbar"
-      style={{ flex: 1, overflowY: 'auto', padding: pad, animation: 'vtFadeUp .45s cubic-bezier(.2,.8,.2,1)' }}
+      style={{ flex: 1, overflowY: 'auto', padding: pad, animation: 'vtFadeUp .45s cubic-bezier(.16,1,.3,1)' }}
     >
       {children}
     </div>
@@ -36,14 +36,14 @@ export function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
       onClick={onClick}
       style={{
         width: 46, height: 27, borderRadius: 999, padding: 3, boxSizing: 'border-box',
-        cursor: 'pointer', transition: 'background .25s,border .25s', display: 'flex',
+        cursor: 'pointer', transition: 'background .25s cubic-bezier(.16,1,.3,1),border .25s cubic-bezier(.16,1,.3,1)', display: 'flex',
         background: on ? 'var(--acc)' : 'var(--bg3)',
         border: '1px solid ' + (on ? 'transparent' : 'var(--line2)'),
       }}
     >
       <span style={{
         width: 19, height: 19, borderRadius: 99, background: '#fff',
-        transition: 'transform .25s', transform: on ? 'translateX(-21px)' : 'none',
+        transition: 'transform .25s cubic-bezier(.16,1,.3,1)', transform: on ? 'translateX(-21px)' : 'none',
       }} />
     </div>
   );
@@ -108,14 +108,14 @@ export function PrimaryButton({ onClick, children, icon }: {
   return (
     <button
       onClick={onClick}
-      className="vt-press"
+      className="vt-press vt-cta-glow"
       style={{
         width: '100%', height: 54, borderRadius: 12, background: 'var(--grad)', border: 'none',
         color: 'var(--onAcc)', fontFamily: 'inherit', fontSize: 17, fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
         cursor: 'pointer', boxShadow: 'var(--shadow)',
       }}
-    >{icon}{children}</button>
+    >{icon && <span className="vt-cta-icon">{icon}</span>}{children}</button>
   );
 }
 
