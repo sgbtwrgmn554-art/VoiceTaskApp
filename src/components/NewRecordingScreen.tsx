@@ -76,6 +76,7 @@ export default function NewRecordingScreen({
   const [videoGoal, setVideoGoal]     = useState('');
   const [videoResult, setVideoResult] = useState<null | { topic: string; tasks: { title: string; description: string; priority: string }[]; suggestedGoal: string | null; platform: string }>(null);
   const [analyzingVideo, setAnalyzingVideo] = useState(false);
+  const [textFocused, setTextFocused] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileRef     = useRef<HTMLInputElement>(null);
 
@@ -246,7 +247,7 @@ export default function NewRecordingScreen({
             <button
               onClick={handleMicClick}
               disabled={!isSupported}
-              className="relative w-24 h-24 rounded-full flex items-center justify-center transition-transform active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
+              className={`relative w-24 h-24 rounded-full flex items-center justify-center transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed ${isRecording ? 'scale-105' : 'scale-100'}`}
               style={{
                 background: isRecording ? accentColor : '#1a1a1a',
                 boxShadow: isRecording ? `0 0 32px ${accentColor}88` : '0 0 0 1px rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.5)',
@@ -263,7 +264,7 @@ export default function NewRecordingScreen({
           </p>
 
           {interimTranscript && (
-            <p className="text-xs italic text-gray-500 mt-2 px-8 text-center">{interimTranscript}...</p>
+            <p className="text-xs italic text-gray-500 mt-2 px-8 text-center fade-up">{interimTranscript}...</p>
           )}
           {errorCode && !isPermissionDenied && (
             <p className="text-red-400 text-xs mt-2 px-8 text-center">{errorMessage(errorCode)}</p>
@@ -278,16 +279,23 @@ export default function NewRecordingScreen({
               ref={textareaRef}
               value={text}
               onChange={e => setText(e.target.value)}
+              onFocus={() => setTextFocused(true)}
+              onBlur={() => setTextFocused(false)}
               placeholder='לדוגמה: "להתקשר לדנה מחר ב-10" או "לרדת 10 קילו עד סוף השנה"'
               rows={3}
               className="w-full text-white text-sm resize-none outline-none rounded-2xl px-4 py-3.5 pr-12"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.09)' }}
+              style={{
+                background: 'rgba(255,255,255,0.05)',
+                border: `1px solid ${textFocused ? accentColor + '66' : 'rgba(255,255,255,0.09)'}`,
+                boxShadow: textFocused ? `0 0 0 3px ${accentColor}26` : '0 0 0 0 transparent',
+                transition: 'box-shadow .28s cubic-bezier(.16,1,.3,1), border-color .28s cubic-bezier(.16,1,.3,1)',
+              }}
             />
             {/* Analyze button */}
             <button
               onClick={() => classify(text)}
               disabled={!text.trim() || classifying}
-              className="absolute left-3 bottom-3 w-8 h-8 rounded-full flex items-center justify-center transition-all disabled:opacity-30"
+              className={`absolute left-3 bottom-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-90 disabled:opacity-30 ${text.trim() ? 'scale-100' : 'scale-90'}`}
               style={{ background: accentColor + '20', border: `1px solid ${accentColor}40` }}
               title="נתח עם AI"
             >
@@ -363,7 +371,7 @@ export default function NewRecordingScreen({
                 </button>
                 <button
                   onClick={handleSave}
-                  className="flex-1 py-2.5 rounded-xl text-sm font-bold transition-transform active:scale-95"
+                  className="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95"
                   style={{ background: accentColor, color: '#000' }}
                 >
                   {preview.type === 'goal' ? '🎯 שמור כיעד' : '✅ שמור'}
@@ -512,7 +520,7 @@ export default function NewRecordingScreen({
               {/* Manual save (only when no preview) */}
               {!preview && (
                 <button onClick={handleSave}
-                  className="w-full py-4 rounded-2xl font-bold text-black text-base transition-transform active:scale-95 shadow-xl"
+                  className="w-full py-4 rounded-2xl font-bold text-black text-base transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 shadow-xl"
                   style={{ background: accentColor, boxShadow: `0 6px 20px ${accentColor}55` }}>
                   🚀 שמור משימה
                 </button>

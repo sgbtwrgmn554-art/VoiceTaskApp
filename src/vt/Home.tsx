@@ -133,16 +133,20 @@ export default function Home({
           return (
             <div key={t.id} onClick={() => onToggleTask(t.id, !done)} className="vt-press"
               style={{ display: 'flex', alignItems: 'center', gap: 13, background: 'var(--bg2)', border: '1px solid var(--line)',
-                borderRadius: 18, padding: '14px 16px', cursor: 'pointer', transition: 'transform .2s,opacity .3s',
-                opacity: done ? .62 : 1, animation: `vtFadeUp .45s ${0.05 * i}s cubic-bezier(.2,.8,.2,1) backwards` }}>
-              <div style={{ width: 26, height: 26, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flex: 'none', transition: 'all .25s', border: done ? '1px solid transparent' : '1.5px solid var(--line2)',
+                borderRadius: 18, padding: '14px 16px', cursor: 'pointer', transition: 'transform .18s cubic-bezier(.16,1,.3,1),opacity .3s cubic-bezier(.16,1,.3,1)',
+                opacity: done ? .62 : 1, animation: `vtFadeUp .45s ${0.05 * i}s cubic-bezier(.16,1,.3,1) backwards` }}>
+              <div style={{ position: 'relative', width: 26, height: 26, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flex: 'none', transition: 'all .25s cubic-bezier(.16,1,.3,1)', border: done ? '1px solid transparent' : '1.5px solid var(--line2)',
                 background: done ? 'var(--grad)' : 'transparent', color: 'var(--onAcc)' }}>
-                {done && <span style={{ animation: 'vtPop .3s cubic-bezier(.2,.8,.2,1)' }}><CheckIcon size={14} /></span>}
+                {done && <span className="vt-check-burst" />}
+                {done && <span style={{ animation: 'vtPop .3s cubic-bezier(.16,1,.3,1)' }}><CheckIcon size={14} /></span>}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 15.5, fontWeight: 600, textDecoration: done ? 'line-through' : 'none',
-                  color: done ? 'var(--tx3)' : 'var(--tx)', transition: 'color .3s' }}>{t.title}</div>
+                <div style={{ position: 'relative', display: 'inline-block', fontSize: 15.5, fontWeight: 600,
+                  color: done ? 'var(--tx3)' : 'var(--tx)', transition: 'color .3s cubic-bezier(.16,1,.3,1)' }}>
+                  {t.title}
+                  {done && <span className="vt-strike-line" />}
+                </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
                   <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--tx2)', background: 'var(--bg3)', borderRadius: 999, padding: '2px 9px' }}>{t.category}</span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--tx3)', fontSize: 12 }}>
@@ -159,11 +163,11 @@ export default function Home({
       </div>
 
       {/* Jarvis CTA */}
-      <button onClick={onOpenChat} className="vt-press" style={{ width: '100%', marginTop: 26, background: 'none', border: 'none',
+      <button onClick={onOpenChat} className="vt-press vt-cta-glow" style={{ width: '100%', marginTop: 26, background: 'none', border: 'none',
         cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, color: 'inherit', fontFamily: 'inherit',
-        animation: 'vtFadeUp .5s .4s cubic-bezier(.2,.8,.2,1) backwards' }}>
-        <span style={{ width: 92, height: 92, borderRadius: 999, background: 'var(--soft)', border: '1px solid var(--line2)',
-          color: 'var(--accB)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        animation: 'vtFadeUp .5s .4s cubic-bezier(.16,1,.3,1) backwards' }}>
+        <span className="vt-cta-icon" style={{ width: 92, height: 92, borderRadius: 999, background: 'var(--soft)', border: '1px solid var(--line2)',
+          color: 'var(--accB)', alignItems: 'center', justifyContent: 'center' }}>
           <MicIcon size={34} />
         </span>
         <span style={{ fontSize: 21, fontWeight: 800 }}>שוחח עם ג׳רוויס</span>
@@ -171,10 +175,10 @@ export default function Home({
       </button>
 
       {/* Add task */}
-      <button onClick={onNewRecording} className="vt-press" style={{ width: '100%', marginTop: 22, height: 54, borderRadius: 12,
+      <button onClick={onNewRecording} className="vt-press vt-cta-glow" style={{ width: '100%', marginTop: 22, height: 54, borderRadius: 12,
         background: 'var(--grad)', border: 'none', color: 'var(--onAcc)', fontFamily: 'inherit', fontSize: 17, fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, cursor: 'pointer', boxShadow: 'var(--shadow)' }}>
-        <PlusIcon size={18} />הוסף משימה<MicIcon size={16} />
+        <span className="vt-cta-icon"><PlusIcon size={18} /></span>הוסף משימה<span className="vt-cta-icon"><MicIcon size={16} /></span>
       </button>
     </>
   );

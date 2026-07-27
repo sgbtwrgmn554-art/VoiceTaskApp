@@ -2,11 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-smooth: cubic-bezier(.16,1,.3,1);
+}
+
 * {
   box-sizing: border-box;
   direction: rtl;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Respect the user's motion preference everywhere — collapse all animations/transitions to near-instant. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
@@ -244,5 +258,28 @@ input, textarea, select {
 
 .vt-root a { color: var(--accB); text-decoration: none; }
 .vt-root button { font-family: 'Heebo', system-ui, sans-serif; }
-.vt-press { transition: transform .2s; }
+.vt-press { transition: transform .18s var(--ease-smooth); }
 .vt-press:active { transform: scale(.94); }
+
+/* Primary-CTA press feedback: quick scale + soft accent bloom (get-started-button inspired). */
+.vt-cta-glow { transition: transform .16s var(--ease-smooth), box-shadow .22s var(--ease-smooth); }
+.vt-cta-glow:active { transform: scale(.96); box-shadow: 0 0 0 8px var(--soft); }
+.vt-cta-icon { display: inline-flex; transition: transform .18s var(--ease-smooth); }
+.vt-cta-glow:active .vt-cta-icon { transform: scale(1.12); }
+
+/* Task-completion micro-interaction: soft ring burst behind the checkbox. */
+@keyframes vtCheckBurst {
+  from { transform: scale(.4); opacity: .55; }
+  to   { transform: scale(2); opacity: 0; }
+}
+.vt-check-burst {
+  position: absolute; inset: -6px; border-radius: 999px; border: 1.5px solid var(--accB);
+  animation: vtCheckBurst .5s var(--ease-smooth) both; pointer-events: none;
+}
+
+/* Task-completion micro-interaction: strike-through line draws across the title (RTL: right → left). */
+@keyframes vtStrikeDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.vt-strike-line {
+  position: absolute; right: 0; left: 0; top: 50%; height: 1.5px; background: currentColor;
+  transform-origin: right center; animation: vtStrikeDraw .38s var(--ease-smooth) both;
+}
